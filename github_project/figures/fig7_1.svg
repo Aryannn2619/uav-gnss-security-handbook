@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 520" width="950" height="520" font-family="Arial, Helvetica, sans-serif">
+<style>
+  .box{fill:#eef3fa;stroke:#1f4e79;stroke-width:2;}
+  .box2{fill:#fdf3e3;stroke:#b5651d;stroke-width:2;}
+  .lbl{font-size:14px;fill:#122b4f;}
+  .sub{font-size:11px;fill:#333;}
+  .arrow{stroke:#1f4e79;stroke-width:2;marker-end:url(#arrow);}
+</style>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#1f4e79"/></marker></defs>
+
+<rect x="30" y="30" width="200" height="60" class="box"/>
+<text x="130" y="55" class="lbl" text-anchor="middle">GNSS Module</text>
+<text x="130" y="72" class="sub" text-anchor="middle">NEO-M8N / SE100</text>
+
+<rect x="30" y="130" width="200" height="60" class="box"/>
+<text x="130" y="155" class="lbl" text-anchor="middle">IMU</text>
+<text x="130" y="172" class="sub" text-anchor="middle">I2C/SPI</text>
+
+<line x1="230" y1="60" x2="330" y2="90" class="arrow"/>
+<line x1="230" y1="160" x2="330" y2="130" class="arrow"/>
+
+<rect x="330" y="40" width="300" height="300" class="box2"/>
+<text x="480" y="65" class="lbl" text-anchor="middle">Companion Computer — GIM Application</text>
+<text x="360" y="95" class="sub">1. Acquisition / Parsing</text>
+<text x="360" y="115" class="sub">2. Signal-Quality Monitor</text>
+<text x="360" y="135" class="sub">3. Satellite-Level Analysis</text>
+<text x="360" y="155" class="sub">4. Anomaly Detectors</text>
+<text x="360" y="175" class="sub">5. Sensor Fusion (EKF)</text>
+<text x="360" y="195" class="sub">6. Spoofing-Probability Estimator</text>
+<text x="360" y="215" class="sub">7. Alert Generator</text>
+<text x="360" y="235" class="sub">8. Data Logger</text>
+<text x="360" y="255" class="sub">9. Real-Time Visualisation</text>
+<text x="360" y="275" class="sub">10. Flight-Controller Interface</text>
+
+<line x1="630" y1="190" x2="720" y2="190" class="arrow"/>
+
+<rect x="720" y="150" width="200" height="80" class="box"/>
+<text x="820" y="180" class="lbl" text-anchor="middle">Flight Controller</text>
+<text x="820" y="198" class="sub" text-anchor="middle">Final-authority failsafe</text>
+<text x="820" y="213" class="sub" text-anchor="middle">logic (Section 6.D)</text>
+
+<text x="475" y="400" class="sub" text-anchor="middle">Figure 7.1 — GNSS Integrity Monitoring (GIM) system block diagram</text>
+</svg>

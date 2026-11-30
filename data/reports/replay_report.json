@@ -1,0 +1,106 @@
+{
+  "generated_at": "2026-11-22T15:01:24+00:00",
+  "file": "replay.csv",
+  "data_origin": "user-supplied (origin not verified)",
+  "records": {
+    "total_records": 60,
+    "valid_records": 60,
+    "invalid_records": 0
+  },
+  "overall_status": "NORMAL",
+  "total_score": 0.0,
+  "thresholds": {
+    "warning": 1.5,
+    "degraded": 5.0,
+    "critical": 12.0
+  },
+  "total_anomalies": 0,
+  "severity_counts": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  },
+  "categories": [
+    "Normal GPS behaviour"
+  ],
+  "interpretation": "No anomalies exceeded the configured thresholds, so the data looks like normal GPS behaviour; variation inside the configured noise allowances is treated as measurement noise and is not reported. This does not prove the signals are authentic.",
+  "alternative_causes": [
+    "multipath reflections",
+    "receiver faults or firmware resets",
+    "power interruptions",
+    "poor antenna placement or shadowing",
+    "electrical or RF interference (intentional or not)",
+    "logging, serial or parsing problems"
+  ],
+  "disclaimer": "These results are anomaly detections, not confirmation of GPS spoofing. The tool cannot determine the cause of an inconsistency from telemetry alone.",
+  "detector_statuses": [
+    {
+      "detector": "position",
+      "label": "Position continuity",
+      "status": "NORMAL",
+      "anomaly_count": 0,
+      "max_severity": null,
+      "score": 0.0
+    },
+    {
+      "detector": "speed",
+      "label": "Speed",
+      "status": "NORMAL",
+      "anomaly_count": 0,
+      "max_severity": null,
+      "score": 0.0
+    },
+    {
+      "detector": "acceleration",
+      "label": "Acceleration",
+      "status": "NORMAL",
+      "anomaly_count": 0,
+      "max_severity": null,
+      "score": 0.0
+    },
+    {
+      "detector": "timestamp",
+      "label": "Timestamps",
+      "status": "NORMAL",
+      "anomaly_count": 0,
+      "max_severity": null,
+      "score": 0.0
+    },
+    {
+      "detector": "hdop",
+      "label": "HDOP",
+      "status": "NORMAL",
+      "anomaly_count": 0,
+      "max_severity": null,
+      "score": 0.0
+    },
+    {
+      "detector": "satellites",
+      "label": "Satellites",
+      "status": "NORMAL",
+      "anomaly_count": 0,
+      "max_severity": null,
+      "score": 0.0
+    },
+    {
+      "detector": "fix",
+      "label": "GPS fix",
+      "status": "NORMAL",
+      "anomaly_count": 0,
+      "max_severity": null,
+      "score": 0.0
+    },
+    {
+      "detector": "altitude",
+      "label": "Altitude",
+      "status": "NORMAL",
+      "anomaly_count": 0,
+      "max_severity": null,
+      "score": 0.0
+    }
+  ],
+  "events": [],
+  "aircraft_profile": "flying_wing_default",
+  "threshold_note": "Thresholds are uncalibrated starting values; calibrate for the aircraft and receiver.",
+  "anomalies": []
+}

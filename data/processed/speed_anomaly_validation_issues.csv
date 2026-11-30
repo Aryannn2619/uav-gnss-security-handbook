@@ -1,0 +1,2 @@
+source_line,column,severity,message,value
+162,groundspeed,warning,negative groundspeed (kept for the speed detector),-3.0

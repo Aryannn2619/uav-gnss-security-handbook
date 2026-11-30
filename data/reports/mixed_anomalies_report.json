@@ -1,0 +1,755 @@
+{
+  "generated_at": "2026-11-21T05:25:53+00:00",
+  "file": "mixed_anomalies.csv",
+  "data_origin": "SYNTHETIC (project dataset, not a real GNSS recording)",
+  "records": {
+    "total_records": 295,
+    "valid_records": 291,
+    "invalid_records": 4
+  },
+  "overall_status": "CRITICAL",
+  "total_score": 30.3,
+  "thresholds": {
+    "warning": 1.5,
+    "degraded": 5.0,
+    "critical": 12.0
+  },
+  "total_anomalies": 26,
+  "severity_counts": {
+    "high": 11,
+    "medium": 12,
+    "low": 3
+  },
+  "categories": [
+    "Suspicious navigation behaviour",
+    "Degraded GNSS conditions",
+    "Invalid or missing telemetry"
+  ],
+  "interpretation": "CRITICAL: findings fall into: Suspicious navigation behaviour; Degraded GNSS conditions; Invalid or missing telemetry. These are inconsistencies in the telemetry. Alternative explanations include multipath reflections, receiver faults or firmware resets, power interruptions, poor antenna placement or shadowing, electrical or RF interference (intentional or not), logging, serial or parsing problems. These results are anomaly detections, not confirmation of GPS spoofing. The tool cannot determine the cause of an inconsistency from telemetry alone.",
+  "alternative_causes": [
+    "multipath reflections",
+    "receiver faults or firmware resets",
+    "power interruptions",
+    "poor antenna placement or shadowing",
+    "electrical or RF interference (intentional or not)",
+    "logging, serial or parsing problems"
+  ],
+  "disclaimer": "These results are anomaly detections, not confirmation of GPS spoofing. The tool cannot determine the cause of an inconsistency from telemetry alone.",
+  "detector_statuses": [
+    {
+      "detector": "position",
+      "label": "Position continuity",
+      "status": "DEGRADED",
+      "anomaly_count": 1,
+      "max_severity": "high",
+      "score": 6.0
+    },
+    {
+      "detector": "speed",
+      "label": "Speed",
+      "status": "CRITICAL",
+      "anomaly_count": 13,
+      "max_severity": "high",
+      "score": 12.0
+    },
+    {
+      "detector": "acceleration",
+      "label": "Acceleration",
+      "status": "DEGRADED",
+      "anomaly_count": 2,
+      "max_severity": "high",
+      "score": 6.0
+    },
+    {
+      "detector": "timestamp",
+      "label": "Timestamps",
+      "status": "DEGRADED",
+      "anomaly_count": 4,
+      "max_severity": "high",
+      "score": 7.8
+    },
+    {
+      "detector": "hdop",
+      "label": "HDOP",
+      "status": "DEGRADED",
+      "anomaly_count": 5,
+      "max_severity": "high",
+      "score": 7.8
+    },
+    {
+      "detector": "satellites",
+      "label": "Satellites",
+      "status": "NORMAL",
+      "anomaly_count": 0,
+      "max_severity": null,
+      "score": 0.0
+    },
+    {
+      "detector": "fix",
+      "label": "GPS fix",
+      "status": "NORMAL",
+      "anomaly_count": 0,
+      "max_severity": null,
+      "score": 0.0
+    },
+    {
+      "detector": "altitude",
+      "label": "Altitude",
+      "status": "NORMAL",
+      "anomaly_count": 0,
+      "max_severity": null,
+      "score": 0.0
+    },
+    {
+      "detector": "validation",
+      "label": "Validation",
+      "status": "WARNING",
+      "anomaly_count": 1,
+      "max_severity": "medium",
+      "score": 1.8
+    }
+  ],
+  "events": [
+    {
+      "event_id": "E01",
+      "start_time": null,
+      "end_time": null,
+      "severity": "medium",
+      "score": 1.8,
+      "families": [
+        "data_validity"
+      ],
+      "detectors": [
+        "validation"
+      ],
+      "anomaly_types": [
+        "invalid_records"
+      ],
+      "anomaly_count": 1,
+      "explanation": "Some records failed validation and were excluded from analysis (they are kept in the diagnostic output).",
+      "possible_benign_causes": "corrupted or truncated log files, wrong file format, receiver output faults or logging/parsing problems",
+      "context_note": "A data-validity issue; check the input file and its format."
+    },
+    {
+      "event_id": "E02",
+      "start_time": "2026-11-20T10:00:59",
+      "end_time": "2026-11-20T10:00:59",
+      "severity": "medium",
+      "score": 1.8,
+      "families": [
+        "timing"
+      ],
+      "detectors": [
+        "timestamp"
+      ],
+      "anomaly_types": [
+        "duplicate_timestamp"
+      ],
+      "anomaly_count": 1,
+      "explanation": "Two records share the same timestamp. Speed and acceleration are not evaluated across zero elapsed time.",
+      "possible_benign_causes": "receiver reporting faster than its clock resolution, logger buffering, duplicated log lines or a clock glitch",
+      "context_note": "A timing or data-availability issue; check receiver output rate, logging and serial connection."
+    },
+    {
+      "event_id": "E03",
+      "start_time": "2026-11-20T10:01:24",
+      "end_time": "2026-11-20T10:01:24",
+      "severity": "low",
+      "score": 0.6,
+      "families": [
+        "timing"
+      ],
+      "detectors": [
+        "timestamp"
+      ],
+      "anomaly_types": [
+        "unexpected_interval"
+      ],
+      "anomaly_count": 1,
+      "explanation": "Interval longer than expected. About 4 record(s) appear to be missing at 1 Hz.",
+      "possible_benign_causes": "dropped records, logger load, a different receiver update rate or removed invalid records",
+      "context_note": "A timing or data-availability issue; check receiver output rate, logging and serial connection."
+    },
+    {
+      "event_id": "E04",
+      "start_time": "2026-11-20T10:01:45",
+      "end_time": "2026-11-20T10:01:45",
+      "severity": "medium",
+      "score": 1.8,
+      "families": [
+        "timing"
+      ],
+      "detectors": [
+        "timestamp"
+      ],
+      "anomaly_types": [
+        "long_data_gap"
+      ],
+      "anomaly_count": 1,
+      "explanation": "Data gap longer than the configured limit. About 5 record(s) appear to be missing at 1 Hz.",
+      "possible_benign_causes": "signal loss, receiver reset, power interruption, serial/logging dropout or removed invalid records",
+      "context_note": "A timing or data-availability issue; check receiver output rate, logging and serial connection."
+    },
+    {
+      "event_id": "E05",
+      "start_time": "2026-11-20T10:02:00",
+      "end_time": "2026-11-20T10:02:05",
+      "severity": "high",
+      "score": 7.8,
+      "families": [
+        "kinematic",
+        "signal_quality"
+      ],
+      "detectors": [
+        "acceleration",
+        "hdop",
+        "speed"
+      ],
+      "anomaly_types": [
+        "excessive_groundspeed x5",
+        "speed_position_disagreement x5",
+        "excessive_acceleration",
+        "high_hdop",
+        "excessive_deceleration"
+      ],
+      "anomaly_count": 13,
+      "explanation": "Reported groundspeed exceeds the configured aircraft maximum of 40 m/s. The limit is an uncalibrated setting; it indicates bad data or an exceptional flight state, not proof of spoofing.",
+      "possible_benign_causes": "receiver glitch, corrupted data, or a wrong unit/scale in the log; turns, multipath, poor satellite geometry, a position jump, timestamp errors or the different measurement methods; Doppler speed glitch, receiver re-acquisition, corrupted data, wind gusts, launch/dive manoeuvres or timestamp errors; obstructed sky view (terrain, buildings, aircraft body), antenna placement, normal constellation geometry changes, multipath, or RF interference of any origin",
+      "context_note": "Signal-quality degradation accompanied this event, which is consistent with benign signal-environment causes (obstruction, multipath, interference) but does not establish a cause."
+    },
+    {
+      "event_id": "E06",
+      "start_time": "2026-11-20T10:02:30",
+      "end_time": "2026-11-20T10:02:30",
+      "severity": "high",
+      "score": 6.0,
+      "families": [
+        "kinematic"
+      ],
+      "detectors": [
+        "position",
+        "speed"
+      ],
+      "anomaly_types": [
+        "position_jump",
+        "speed_position_disagreement"
+      ],
+      "anomaly_count": 2,
+      "explanation": "Position moved 730.7 m from the previous record, more than the 22.9 m allowed by the reported groundspeed and noise margin (jump threshold 150 m). Implied speed 730.7 m/s. This is a navigation inconsistency, not confirmed spoofing.",
+      "possible_benign_causes": "multipath reflections, receiver re-acquisition after signal loss, lost or dropped records, timestamp errors, antenna placement problems, power interruptions or electrical interference; turns, multipath, poor satellite geometry, a position jump, timestamp errors or the different measurement methods",
+      "context_note": "No accompanying HDOP, satellite or fix degradation was detected in this event. That neither rules out receiver faults, multipath or interference nor indicates spoofing; the cause cannot be determined from this telemetry alone."
+    },
+    {
+      "event_id": "E07",
+      "start_time": "2026-11-20T10:02:40",
+      "end_time": "2026-11-20T10:02:40",
+      "severity": "medium",
+      "score": 3.0,
+      "families": [
+        "kinematic"
+      ],
+      "detectors": [
+        "speed"
+      ],
+      "anomaly_types": [
+        "negative_groundspeed",
+        "speed_position_disagreement"
+      ],
+      "anomaly_count": 2,
+      "explanation": "Groundspeed cannot be negative; the value is invalid.",
+      "possible_benign_causes": "receiver firmware fault, corrupted serial/log data or a parsing error; turns, multipath, poor satellite geometry, a position jump, timestamp errors or the different measurement methods",
+      "context_note": "No accompanying HDOP, satellite or fix degradation was detected in this event. That neither rules out receiver faults, multipath or interference nor indicates spoofing; the cause cannot be determined from this telemetry alone."
+    },
+    {
+      "event_id": "E08",
+      "start_time": "2026-11-20T10:03:15",
+      "end_time": "2026-11-20T10:03:15",
+      "severity": "high",
+      "score": 3.9,
+      "families": [
+        "signal_quality",
+        "timing"
+      ],
+      "detectors": [
+        "hdop",
+        "timestamp"
+      ],
+      "anomaly_types": [
+        "backward_timestamp",
+        "rapid_hdop_fluctuation"
+      ],
+      "anomaly_count": 2,
+      "explanation": "The timestamp is earlier than a previous record. Time cannot run backwards, so ordering or the clock is unreliable.",
+      "possible_benign_causes": "receiver clock correction, logger reordering, merged log files or a time-parsing fault; changing satellite visibility, banking that shadows the antenna, multipath or receiver re-acquisition",
+      "context_note": "Only signal-quality indicators were affected; no accompanying position, speed or altitude inconsistency was detected in this event."
+    },
+    {
+      "event_id": "E09",
+      "start_time": "2026-11-20T10:04:10",
+      "end_time": "2026-11-20T10:04:10",
+      "severity": "high",
+      "score": 3.6,
+      "families": [
+        "signal_quality"
+      ],
+      "detectors": [
+        "hdop"
+      ],
+      "anomaly_types": [
+        "high_hdop",
+        "sudden_hdop_increase",
+        "rapid_hdop_fluctuation"
+      ],
+      "anomaly_count": 3,
+      "explanation": "Satellite geometry was poor for this period and reached the critical level (5). HDOP reflects geometry only; real position error may be larger or smaller.",
+      "possible_benign_causes": "obstructed sky view (terrain, buildings, aircraft body), antenna placement, normal constellation geometry changes, multipath, or RF interference of any origin; a satellite dropping out of the solution, receiver re-acquisition, multipath or interference; changing satellite visibility, banking that shadows the antenna, multipath or receiver re-acquisition",
+      "context_note": "Only signal-quality indicators were affected; no accompanying position, speed or altitude inconsistency was detected in this event."
+    }
+  ],
+  "aircraft_profile": "flying_wing_default",
+  "threshold_note": "Thresholds are uncalibrated starting values; calibrate for the aircraft and receiver.",
+  "anomalies": [
+    {
+      "detector": "validation",
+      "anomaly_type": "invalid_records",
+      "severity": "medium",
+      "timestamp": null,
+      "record_index": -1,
+      "source_line": null,
+      "latitude": null,
+      "longitude": null,
+      "observed": "4 of 295 records invalid (1.4%)",
+      "expected": "all records valid",
+      "explanation": "Some records failed validation and were excluded from analysis (they are kept in the diagnostic output).",
+      "possible_benign_causes": "corrupted or truncated log files, wrong file format, receiver output faults or logging/parsing problems",
+      "family": "data_validity",
+      "weighted_score": 1.8,
+      "event_id": "E01"
+    },
+    {
+      "detector": "timestamp",
+      "anomaly_type": "duplicate_timestamp",
+      "severity": "medium",
+      "timestamp": "2026-11-20T10:00:59",
+      "record_index": 60,
+      "source_line": 62.0,
+      "latitude": 28.614105,
+      "longitude": 77.218504,
+      "observed": "timestamp repeated (2026-11-20 10:00:59)",
+      "expected": "strictly increasing timestamps",
+      "explanation": "Two records share the same timestamp. Speed and acceleration are not evaluated across zero elapsed time.",
+      "possible_benign_causes": "receiver reporting faster than its clock resolution, logger buffering, duplicated log lines or a clock glitch",
+      "family": "timing",
+      "weighted_score": 1.8,
+      "event_id": "E02"
+    },
+    {
+      "detector": "timestamp",
+      "anomaly_type": "unexpected_interval",
+      "severity": "low",
+      "timestamp": "2026-11-20T10:01:24",
+      "record_index": 80,
+      "source_line": 86.0,
+      "latitude": 28.614578,
+      "longitude": 77.221826,
+      "observed": "5.00 s average interval",
+      "expected": "0.50-1.50 s",
+      "explanation": "Interval longer than expected. About 4 record(s) appear to be missing at 1 Hz.",
+      "possible_benign_causes": "dropped records, logger load, a different receiver update rate or removed invalid records",
+      "family": "timing",
+      "weighted_score": 0.6,
+      "event_id": "E03"
+    },
+    {
+      "detector": "timestamp",
+      "anomaly_type": "long_data_gap",
+      "severity": "medium",
+      "timestamp": "2026-11-20T10:01:45",
+      "record_index": 96,
+      "source_line": 102.0,
+      "latitude": 28.615067,
+      "longitude": 77.224495,
+      "observed": "6.0 s since the last in-order record",
+      "expected": "about 1 s between records (gap limit 5 s)",
+      "explanation": "Data gap longer than the configured limit. About 5 record(s) appear to be missing at 1 Hz.",
+      "possible_benign_causes": "signal loss, receiver reset, power interruption, serial/logging dropout or removed invalid records",
+      "family": "timing",
+      "weighted_score": 1.8,
+      "event_id": "E04"
+    },
+    {
+      "detector": "speed",
+      "anomaly_type": "excessive_groundspeed",
+      "severity": "high",
+      "timestamp": "2026-11-20T10:02:00",
+      "record_index": 111,
+      "source_line": 117.0,
+      "latitude": 28.615633,
+      "longitude": 77.226485,
+      "observed": "95.0 m/s",
+      "expected": "<= 40 m/s",
+      "explanation": "Reported groundspeed exceeds the configured aircraft maximum of 40 m/s. The limit is an uncalibrated setting; it indicates bad data or an exceptional flight state, not proof of spoofing.",
+      "possible_benign_causes": "receiver glitch, corrupted data, or a wrong unit/scale in the log",
+      "family": "kinematic",
+      "weighted_score": 6.0,
+      "event_id": "E05"
+    },
+    {
+      "detector": "speed",
+      "anomaly_type": "speed_position_disagreement",
+      "severity": "medium",
+      "timestamp": "2026-11-20T10:02:00",
+      "record_index": 111,
+      "source_line": 117.0,
+      "latitude": 28.615633,
+      "longitude": 77.226485,
+      "observed": "reported 95.0 m/s vs position-derived 13.1 m/s (difference +81.9)",
+      "expected": "difference within 13.0 m/s",
+      "explanation": "Reported groundspeed and the speed implied by consecutive positions disagree beyond the tolerance plus position-noise allowance. One of the two measurements may be unreliable.",
+      "possible_benign_causes": "turns, multipath, poor satellite geometry, a position jump, timestamp errors or the different measurement methods",
+      "family": "kinematic",
+      "weighted_score": 3.0,
+      "event_id": "E05"
+    },
+    {
+      "detector": "acceleration",
+      "anomaly_type": "excessive_acceleration",
+      "severity": "high",
+      "timestamp": "2026-11-20T10:02:00",
+      "record_index": 111,
+      "source_line": 117.0,
+      "latitude": 28.615633,
+      "longitude": 77.226485,
+      "observed": "+81.5 m/s^2 (13.5 -> 95.0 m/s in 1.00 s)",
+      "expected": "|acceleration| <= 6.0 m/s^2 after noise allowance",
+      "explanation": "GPS-derived acceleration of 81.5 m/s^2 exceeds the configured limit (81.0 m/s^2 after subtracting 0.5 m/s speed uncertainty). This is a speed-change rate from GPS, not an accelerometer reading.",
+      "possible_benign_causes": "Doppler speed glitch, receiver re-acquisition, corrupted data, wind gusts, launch/dive manoeuvres or timestamp errors",
+      "family": "kinematic",
+      "weighted_score": 6.0,
+      "event_id": "E05"
+    },
+    {
+      "detector": "speed",
+      "anomaly_type": "excessive_groundspeed",
+      "severity": "high",
+      "timestamp": "2026-11-20T10:02:01",
+      "record_index": 112,
+      "source_line": 118.0,
+      "latitude": 28.615693,
+      "longitude": 77.226602,
+      "observed": "95.0 m/s",
+      "expected": "<= 40 m/s",
+      "explanation": "Reported groundspeed exceeds the configured aircraft maximum of 40 m/s. The limit is an uncalibrated setting; it indicates bad data or an exceptional flight state, not proof of spoofing.",
+      "possible_benign_causes": "receiver glitch, corrupted data, or a wrong unit/scale in the log",
+      "family": "kinematic",
+      "weighted_score": 6.0,
+      "event_id": "E05"
+    },
+    {
+      "detector": "speed",
+      "anomaly_type": "speed_position_disagreement",
+      "severity": "medium",
+      "timestamp": "2026-11-20T10:02:01",
+      "record_index": 112,
+      "source_line": 118.0,
+      "latitude": 28.615693,
+      "longitude": 77.226602,
+      "observed": "reported 95.0 m/s vs position-derived 13.2 m/s (difference +81.8)",
+      "expected": "difference within 13.0 m/s",
+      "explanation": "Reported groundspeed and the speed implied by consecutive positions disagree beyond the tolerance plus position-noise allowance. One of the two measurements may be unreliable.",
+      "possible_benign_causes": "turns, multipath, poor satellite geometry, a position jump, timestamp errors or the different measurement methods",
+      "family": "kinematic",
+      "weighted_score": 3.0,
+      "event_id": "E05"
+    },
+    {
+      "detector": "hdop",
+      "anomaly_type": "high_hdop",
+      "severity": "high",
+      "timestamp": "2026-11-20T10:02:01",
+      "record_index": 112,
+      "source_line": 118.0,
+      "latitude": 28.615693,
+      "longitude": 77.226602,
+      "observed": "HDOP 2.07 at start, peak 5.96 over 79 record(s), 78 s",
+      "expected": "HDOP below 2 (critical at 5)",
+      "explanation": "Satellite geometry was poor for this period and reached the critical level (5). HDOP reflects geometry only; real position error may be larger or smaller.",
+      "possible_benign_causes": "obstructed sky view (terrain, buildings, aircraft body), antenna placement, normal constellation geometry changes, multipath, or RF interference of any origin",
+      "family": "signal_quality",
+      "weighted_score": 3.6,
+      "event_id": "E05"
+    },
+    {
+      "detector": "speed",
+      "anomaly_type": "excessive_groundspeed",
+      "severity": "high",
+      "timestamp": "2026-11-20T10:02:02",
+      "record_index": 113,
+      "source_line": 119.0,
+      "latitude": 28.615739,
+      "longitude": 77.226721,
+      "observed": "95.0 m/s",
+      "expected": "<= 40 m/s",
+      "explanation": "Reported groundspeed exceeds the configured aircraft maximum of 40 m/s. The limit is an uncalibrated setting; it indicates bad data or an exceptional flight state, not proof of spoofing.",
+      "possible_benign_causes": "receiver glitch, corrupted data, or a wrong unit/scale in the log",
+      "family": "kinematic",
+      "weighted_score": 6.0,
+      "event_id": "E05"
+    },
+    {
+      "detector": "speed",
+      "anomaly_type": "speed_position_disagreement",
+      "severity": "medium",
+      "timestamp": "2026-11-20T10:02:02",
+      "record_index": 113,
+      "source_line": 119.0,
+      "latitude": 28.615739,
+      "longitude": 77.226721,
+      "observed": "reported 95.0 m/s vs position-derived 12.7 m/s (difference +82.3)",
+      "expected": "difference within 13.0 m/s",
+      "explanation": "Reported groundspeed and the speed implied by consecutive positions disagree beyond the tolerance plus position-noise allowance. One of the two measurements may be unreliable.",
+      "possible_benign_causes": "turns, multipath, poor satellite geometry, a position jump, timestamp errors or the different measurement methods",
+      "family": "kinematic",
+      "weighted_score": 3.0,
+      "event_id": "E05"
+    },
+    {
+      "detector": "speed",
+      "anomaly_type": "excessive_groundspeed",
+      "severity": "high",
+      "timestamp": "2026-11-20T10:02:03",
+      "record_index": 114,
+      "source_line": 120.0,
+      "latitude": 28.615784,
+      "longitude": 77.226859,
+      "observed": "95.0 m/s",
+      "expected": "<= 40 m/s",
+      "explanation": "Reported groundspeed exceeds the configured aircraft maximum of 40 m/s. The limit is an uncalibrated setting; it indicates bad data or an exceptional flight state, not proof of spoofing.",
+      "possible_benign_causes": "receiver glitch, corrupted data, or a wrong unit/scale in the log",
+      "family": "kinematic",
+      "weighted_score": 6.0,
+      "event_id": "E05"
+    },
+    {
+      "detector": "speed",
+      "anomaly_type": "speed_position_disagreement",
+      "severity": "medium",
+      "timestamp": "2026-11-20T10:02:03",
+      "record_index": 114,
+      "source_line": 120.0,
+      "latitude": 28.615784,
+      "longitude": 77.226859,
+      "observed": "reported 95.0 m/s vs position-derived 14.4 m/s (difference +80.6)",
+      "expected": "difference within 13.0 m/s",
+      "explanation": "Reported groundspeed and the speed implied by consecutive positions disagree beyond the tolerance plus position-noise allowance. One of the two measurements may be unreliable.",
+      "possible_benign_causes": "turns, multipath, poor satellite geometry, a position jump, timestamp errors or the different measurement methods",
+      "family": "kinematic",
+      "weighted_score": 3.0,
+      "event_id": "E05"
+    },
+    {
+      "detector": "speed",
+      "anomaly_type": "excessive_groundspeed",
+      "severity": "high",
+      "timestamp": "2026-11-20T10:02:04",
+      "record_index": 115,
+      "source_line": 121.0,
+      "latitude": 28.61582,
+      "longitude": 77.227005,
+      "observed": "95.0 m/s",
+      "expected": "<= 40 m/s",
+      "explanation": "Reported groundspeed exceeds the configured aircraft maximum of 40 m/s. The limit is an uncalibrated setting; it indicates bad data or an exceptional flight state, not proof of spoofing.",
+      "possible_benign_causes": "receiver glitch, corrupted data, or a wrong unit/scale in the log",
+      "family": "kinematic",
+      "weighted_score": 6.0,
+      "event_id": "E05"
+    },
+    {
+      "detector": "speed",
+      "anomaly_type": "speed_position_disagreement",
+      "severity": "medium",
+      "timestamp": "2026-11-20T10:02:04",
+      "record_index": 115,
+      "source_line": 121.0,
+      "latitude": 28.61582,
+      "longitude": 77.227005,
+      "observed": "reported 95.0 m/s vs position-derived 14.8 m/s (difference +80.2)",
+      "expected": "difference within 13.0 m/s",
+      "explanation": "Reported groundspeed and the speed implied by consecutive positions disagree beyond the tolerance plus position-noise allowance. One of the two measurements may be unreliable.",
+      "possible_benign_causes": "turns, multipath, poor satellite geometry, a position jump, timestamp errors or the different measurement methods",
+      "family": "kinematic",
+      "weighted_score": 3.0,
+      "event_id": "E05"
+    },
+    {
+      "detector": "acceleration",
+      "anomaly_type": "excessive_deceleration",
+      "severity": "high",
+      "timestamp": "2026-11-20T10:02:05",
+      "record_index": 116,
+      "source_line": 122.0,
+      "latitude": 28.615874,
+      "longitude": 77.227128,
+      "observed": "-81.1 m/s^2 (95.0 -> 13.9 m/s in 1.00 s)",
+      "expected": "|deceleration| <= 8.0 m/s^2 after noise allowance",
+      "explanation": "GPS-derived deceleration of 81.1 m/s^2 exceeds the configured limit (80.6 m/s^2 after subtracting 0.5 m/s speed uncertainty). This is a speed-change rate from GPS, not an accelerometer reading.",
+      "possible_benign_causes": "Doppler speed glitch, receiver re-acquisition, corrupted data, wind gusts, launch/dive manoeuvres or timestamp errors",
+      "family": "kinematic",
+      "weighted_score": 6.0,
+      "event_id": "E05"
+    },
+    {
+      "detector": "position",
+      "anomaly_type": "position_jump",
+      "severity": "high",
+      "timestamp": "2026-11-20T10:02:30",
+      "record_index": 141,
+      "source_line": 147.0,
+      "latitude": 28.622401,
+      "longitude": 77.234416,
+      "observed": "730.7 m in 1.00 s (implied 730.7 m/s)",
+      "expected": "displacement <= 22.9 m for the elapsed time and reported speed",
+      "explanation": "Position moved 730.7 m from the previous record, more than the 22.9 m allowed by the reported groundspeed and noise margin (jump threshold 150 m). Implied speed 730.7 m/s. This is a navigation inconsistency, not confirmed spoofing.",
+      "possible_benign_causes": "multipath reflections, receiver re-acquisition after signal loss, lost or dropped records, timestamp errors, antenna placement problems, power interruptions or electrical interference",
+      "family": "kinematic",
+      "weighted_score": 6.0,
+      "event_id": "E06"
+    },
+    {
+      "detector": "speed",
+      "anomaly_type": "speed_position_disagreement",
+      "severity": "medium",
+      "timestamp": "2026-11-20T10:02:30",
+      "record_index": 141,
+      "source_line": 147.0,
+      "latitude": 28.622401,
+      "longitude": 77.234416,
+      "observed": "reported 13.8 m/s vs position-derived 730.7 m/s (difference -716.9)",
+      "expected": "difference within 13.0 m/s",
+      "explanation": "Reported groundspeed and the speed implied by consecutive positions disagree beyond the tolerance plus position-noise allowance. One of the two measurements may be unreliable.",
+      "possible_benign_causes": "turns, multipath, poor satellite geometry, a position jump, timestamp errors or the different measurement methods",
+      "family": "kinematic",
+      "weighted_score": 3.0,
+      "event_id": "E06"
+    },
+    {
+      "detector": "speed",
+      "anomaly_type": "negative_groundspeed",
+      "severity": "medium",
+      "timestamp": "2026-11-20T10:02:40",
+      "record_index": 151,
+      "source_line": 157.0,
+      "latitude": 28.622887,
+      "longitude": 77.235736,
+      "observed": "-3.0 m/s",
+      "expected": ">= 0 m/s",
+      "explanation": "Groundspeed cannot be negative; the value is invalid.",
+      "possible_benign_causes": "receiver firmware fault, corrupted serial/log data or a parsing error",
+      "family": "kinematic",
+      "weighted_score": 3.0,
+      "event_id": "E07"
+    },
+    {
+      "detector": "speed",
+      "anomaly_type": "speed_position_disagreement",
+      "severity": "medium",
+      "timestamp": "2026-11-20T10:02:40",
+      "record_index": 151,
+      "source_line": 157.0,
+      "latitude": 28.622887,
+      "longitude": 77.235736,
+      "observed": "reported -3.0 m/s vs position-derived 15.6 m/s (difference -18.6)",
+      "expected": "difference within 13.0 m/s",
+      "explanation": "Reported groundspeed and the speed implied by consecutive positions disagree beyond the tolerance plus position-noise allowance. One of the two measurements may be unreliable.",
+      "possible_benign_causes": "turns, multipath, poor satellite geometry, a position jump, timestamp errors or the different measurement methods",
+      "family": "kinematic",
+      "weighted_score": 3.0,
+      "event_id": "E07"
+    },
+    {
+      "detector": "timestamp",
+      "anomaly_type": "backward_timestamp",
+      "severity": "high",
+      "timestamp": "2026-11-20T10:03:15",
+      "record_index": 191,
+      "source_line": 197.0,
+      "latitude": 28.624779,
+      "longitude": 77.240624,
+      "observed": "-4.00 s relative to the last in-order record",
+      "expected": "timestamps that never move backwards",
+      "explanation": "The timestamp is earlier than a previous record. Time cannot run backwards, so ordering or the clock is unreliable.",
+      "possible_benign_causes": "receiver clock correction, logger reordering, merged log files or a time-parsing fault",
+      "family": "timing",
+      "weighted_score": 3.6,
+      "event_id": "E08"
+    },
+    {
+      "detector": "hdop",
+      "anomaly_type": "rapid_hdop_fluctuation",
+      "severity": "low",
+      "timestamp": "2026-11-20T10:03:15",
+      "record_index": 191,
+      "source_line": 197.0,
+      "latitude": 28.624779,
+      "longitude": 77.240624,
+      "observed": "rolling std up to 2.48 over 9 record(s), 13 s",
+      "expected": "rolling std below 1 over 10 records",
+      "explanation": "HDOP varied rapidly within a short window.",
+      "possible_benign_causes": "changing satellite visibility, banking that shadows the antenna, multipath or receiver re-acquisition",
+      "family": "signal_quality",
+      "weighted_score": 0.6,
+      "event_id": "E08"
+    },
+    {
+      "detector": "hdop",
+      "anomaly_type": "high_hdop",
+      "severity": "high",
+      "timestamp": "2026-11-20T10:04:10",
+      "record_index": 241,
+      "source_line": 247.0,
+      "latitude": 28.627202,
+      "longitude": 77.247831,
+      "observed": "HDOP 9.50 at start, peak 9.50 over 3 record(s), 2 s",
+      "expected": "HDOP below 2 (critical at 5)",
+      "explanation": "Satellite geometry was poor for this period and reached the critical level (5). HDOP reflects geometry only; real position error may be larger or smaller.",
+      "possible_benign_causes": "obstructed sky view (terrain, buildings, aircraft body), antenna placement, normal constellation geometry changes, multipath, or RF interference of any origin",
+      "family": "signal_quality",
+      "weighted_score": 3.6,
+      "event_id": "E09"
+    },
+    {
+      "detector": "hdop",
+      "anomaly_type": "sudden_hdop_increase",
+      "severity": "medium",
+      "timestamp": "2026-11-20T10:04:10",
+      "record_index": 241,
+      "source_line": 247.0,
+      "latitude": 28.627202,
+      "longitude": 77.247831,
+      "observed": "HDOP 0.97 -> 9.50 in 1.0 s",
+      "expected": "rise below 1.5 per sample",
+      "explanation": "HDOP jumped abruptly between consecutive samples.",
+      "possible_benign_causes": "a satellite dropping out of the solution, receiver re-acquisition, multipath or interference",
+      "family": "signal_quality",
+      "weighted_score": 1.8,
+      "event_id": "E09"
+    },
+    {
+      "detector": "hdop",
+      "anomaly_type": "rapid_hdop_fluctuation",
+      "severity": "low",
+      "timestamp": "2026-11-20T10:04:10",
+      "record_index": 241,
+      "source_line": 247.0,
+      "latitude": 28.627202,
+      "longitude": 77.247831,
+      "observed": "rolling std up to 3.96 over 12 record(s), 11 s",
+      "expected": "rolling std below 1 over 10 records",
+      "explanation": "HDOP varied rapidly within a short window.",
+      "possible_benign_causes": "changing satellite visibility, banking that shadows the antenna, multipath or receiver re-acquisition",
+      "family": "signal_quality",
+      "weighted_score": 0.6,
+      "event_id": "E09"
+    }
+  ]
+}

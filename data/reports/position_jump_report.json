@@ -1,0 +1,164 @@
+{
+  "generated_at": "2026-11-21T05:25:41+00:00",
+  "file": "position_jump.csv",
+  "data_origin": "SYNTHETIC (project dataset, not a real GNSS recording)",
+  "records": {
+    "total_records": 300,
+    "valid_records": 300,
+    "invalid_records": 0
+  },
+  "overall_status": "DEGRADED",
+  "total_score": 6.0,
+  "thresholds": {
+    "warning": 1.5,
+    "degraded": 5.0,
+    "critical": 12.0
+  },
+  "total_anomalies": 2,
+  "severity_counts": {
+    "high": 1,
+    "medium": 1,
+    "low": 0
+  },
+  "categories": [
+    "Suspicious navigation behaviour"
+  ],
+  "interpretation": "DEGRADED: findings fall into: Suspicious navigation behaviour. These are inconsistencies in the telemetry. Alternative explanations include multipath reflections, receiver faults or firmware resets, power interruptions, poor antenna placement or shadowing, electrical or RF interference (intentional or not), logging, serial or parsing problems. These results are anomaly detections, not confirmation of GPS spoofing. The tool cannot determine the cause of an inconsistency from telemetry alone.",
+  "alternative_causes": [
+    "multipath reflections",
+    "receiver faults or firmware resets",
+    "power interruptions",
+    "poor antenna placement or shadowing",
+    "electrical or RF interference (intentional or not)",
+    "logging, serial or parsing problems"
+  ],
+  "disclaimer": "These results are anomaly detections, not confirmation of GPS spoofing. The tool cannot determine the cause of an inconsistency from telemetry alone.",
+  "detector_statuses": [
+    {
+      "detector": "position",
+      "label": "Position continuity",
+      "status": "DEGRADED",
+      "anomaly_count": 1,
+      "max_severity": "high",
+      "score": 6.0
+    },
+    {
+      "detector": "speed",
+      "label": "Speed",
+      "status": "WARNING",
+      "anomaly_count": 1,
+      "max_severity": "medium",
+      "score": 3.0
+    },
+    {
+      "detector": "acceleration",
+      "label": "Acceleration",
+      "status": "NORMAL",
+      "anomaly_count": 0,
+      "max_severity": null,
+      "score": 0.0
+    },
+    {
+      "detector": "timestamp",
+      "label": "Timestamps",
+      "status": "NORMAL",
+      "anomaly_count": 0,
+      "max_severity": null,
+      "score": 0.0
+    },
+    {
+      "detector": "hdop",
+      "label": "HDOP",
+      "status": "NORMAL",
+      "anomaly_count": 0,
+      "max_severity": null,
+      "score": 0.0
+    },
+    {
+      "detector": "satellites",
+      "label": "Satellites",
+      "status": "NORMAL",
+      "anomaly_count": 0,
+      "max_severity": null,
+      "score": 0.0
+    },
+    {
+      "detector": "fix",
+      "label": "GPS fix",
+      "status": "NORMAL",
+      "anomaly_count": 0,
+      "max_severity": null,
+      "score": 0.0
+    },
+    {
+      "detector": "altitude",
+      "label": "Altitude",
+      "status": "NORMAL",
+      "anomaly_count": 0,
+      "max_severity": null,
+      "score": 0.0
+    }
+  ],
+  "events": [
+    {
+      "event_id": "E01",
+      "start_time": "2026-11-20T10:02:30",
+      "end_time": "2026-11-20T10:02:30",
+      "severity": "high",
+      "score": 6.0,
+      "families": [
+        "kinematic"
+      ],
+      "detectors": [
+        "position",
+        "speed"
+      ],
+      "anomaly_types": [
+        "position_jump",
+        "speed_position_disagreement"
+      ],
+      "anomaly_count": 2,
+      "explanation": "Position moved 726.9 m from the previous record, more than the 17.9 m allowed by the reported groundspeed and noise margin (jump threshold 150 m). Implied speed 726.9 m/s. This is a navigation inconsistency, not confirmed spoofing.",
+      "possible_benign_causes": "multipath reflections, receiver re-acquisition after signal loss, lost or dropped records, timestamp errors, antenna placement problems, power interruptions or electrical interference; turns, multipath, poor satellite geometry, a position jump, timestamp errors or the different measurement methods",
+      "context_note": "No accompanying HDOP, satellite or fix degradation was detected in this event. That neither rules out receiver faults, multipath or interference nor indicates spoofing; the cause cannot be determined from this telemetry alone."
+    }
+  ],
+  "aircraft_profile": "flying_wing_default",
+  "threshold_note": "Thresholds are uncalibrated starting values; calibrate for the aircraft and receiver.",
+  "anomalies": [
+    {
+      "detector": "position",
+      "anomaly_type": "position_jump",
+      "severity": "high",
+      "timestamp": "2026-11-20T10:02:30",
+      "record_index": 150,
+      "source_line": 152,
+      "latitude": 28.619155,
+      "longitude": 77.233027,
+      "observed": "726.9 m in 1.00 s (implied 726.9 m/s)",
+      "expected": "displacement <= 17.9 m for the elapsed time and reported speed",
+      "explanation": "Position moved 726.9 m from the previous record, more than the 17.9 m allowed by the reported groundspeed and noise margin (jump threshold 150 m). Implied speed 726.9 m/s. This is a navigation inconsistency, not confirmed spoofing.",
+      "possible_benign_causes": "multipath reflections, receiver re-acquisition after signal loss, lost or dropped records, timestamp errors, antenna placement problems, power interruptions or electrical interference",
+      "family": "kinematic",
+      "weighted_score": 6.0,
+      "event_id": "E01"
+    },
+    {
+      "detector": "speed",
+      "anomaly_type": "speed_position_disagreement",
+      "severity": "medium",
+      "timestamp": "2026-11-20T10:02:30",
+      "record_index": 150,
+      "source_line": 152,
+      "latitude": 28.619155,
+      "longitude": 77.233027,
+      "observed": "reported 9.9 m/s vs position-derived 726.9 m/s (difference -717.0)",
+      "expected": "difference within 13.0 m/s",
+      "explanation": "Reported groundspeed and the speed implied by consecutive positions disagree beyond the tolerance plus position-noise allowance. One of the two measurements may be unreliable.",
+      "possible_benign_causes": "turns, multipath, poor satellite geometry, a position jump, timestamp errors or the different measurement methods",
+      "family": "kinematic",
+      "weighted_score": 3.0,
+      "event_id": "E01"
+    }
+  ]
+}

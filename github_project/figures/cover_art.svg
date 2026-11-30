@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#0d1b36"/>
+    <stop offset="55%" stop-color="#15305c"/>
+    <stop offset="100%" stop-color="#1f4e79"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="50%" cy="35%" r="65%">
+    <stop offset="0%" stop-color="#2e74b5" stop-opacity="0.35"/>
+    <stop offset="100%" stop-color="#2e74b5" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect width="1200" height="800" fill="url(#sky)"/>
+<rect width="1200" height="800" fill="url(#glow)"/>
+
+<!-- stars -->
+<g fill="#ffffff" opacity="0.6">
+<circle cx="80" cy="60" r="1.5"/><circle cx="160" cy="120" r="1"/><circle cx="260" cy="40" r="1.2"/>
+<circle cx="980" cy="70" r="1.3"/><circle cx="1090" cy="140" r="1"/><circle cx="1140" cy="50" r="1.5"/>
+<circle cx="600" cy="30" r="1"/><circle cx="430" cy="90" r="1.2"/><circle cx="760" cy="110" r="1"/>
+</g>
+
+<!-- orbit arcs -->
+<g stroke="#6fa8d6" stroke-opacity="0.35" fill="none" stroke-width="1.5">
+<ellipse cx="600" cy="380" rx="520" ry="150"/>
+<ellipse cx="600" cy="380" rx="420" ry="110"/>
+</g>
+
+<!-- genuine satellites (blue) -->
+<g>
+  <g transform="translate(150,170)">
+    <rect x="-28" y="-6" width="20" height="12" fill="#bcd6ee"/>
+    <rect x="8" y="-6" width="20" height="12" fill="#bcd6ee"/>
+    <rect x="-8" y="-9" width="16" height="18" fill="#dfe9f5"/>
+    <line x1="0" y1="9" x2="0" y2="60" stroke="#6fa8d6" stroke-width="1.5" stroke-dasharray="3,4"/>
+  </g>
+  <g transform="translate(980,150)">
+    <rect x="-28" y="-6" width="20" height="12" fill="#bcd6ee"/>
+    <rect x="8" y="-6" width="20" height="12" fill="#bcd6ee"/>
+    <rect x="-8" y="-9" width="16" height="18" fill="#dfe9f5"/>
+    <line x1="0" y1="9" x2="0" y2="80" stroke="#6fa8d6" stroke-width="1.5" stroke-dasharray="3,4"/>
+  </g>
+  <g transform="translate(700,100)">
+    <rect x="-28" y="-6" width="20" height="12" fill="#bcd6ee"/>
+    <rect x="8" y="-6" width="20" height="12" fill="#bcd6ee"/>
+    <rect x="-8" y="-9" width="16" height="18" fill="#dfe9f5"/>
+    <line x1="0" y1="9" x2="0" y2="120" stroke="#6fa8d6" stroke-width="1.5" stroke-dasharray="3,4"/>
+  </g>
+</g>
+
+<!-- spoofed / false signal source (red, ground based) -->
+<g transform="translate(870,430)">
+  <polygon points="0,-18 6,0 -6,0" fill="#c0392b"/>
+  <rect x="-3" y="0" width="6" height="14" fill="#8e2a20"/>
+  <line x1="0" y1="-18" x2="-140" y2="-95" stroke="#e05a4b" stroke-width="2" stroke-dasharray="2,5"/>
+  <circle cx="-140" cy="-95" r="3" fill="#e05a4b"/>
+</g>
+
+<!-- quadcopter drone -->
+<g transform="translate(560,470)">
+  <!-- arms -->
+  <line x1="-70" y1="-40" x2="70" y2="40" stroke="#dfe9f5" stroke-width="6" stroke-linecap="round"/>
+  <line x1="-70" y1="40" x2="70" y2="-40" stroke="#dfe9f5" stroke-width="6" stroke-linecap="round"/>
+  <!-- motors/props -->
+  <g fill="#9fb8d6" opacity="0.85">
+    <ellipse cx="-70" cy="-40" rx="32" ry="7"/>
+    <ellipse cx="70" cy="40" rx="32" ry="7"/>
+    <ellipse cx="70" cy="-40" rx="32" ry="7"/>
+    <ellipse cx="-70" cy="40" rx="32" ry="7"/>
+  </g>
+  <circle cx="-70" cy="-40" r="5" fill="#12294a"/>
+  <circle cx="70" cy="40" r="5" fill="#12294a"/>
+  <circle cx="70" cy="-40" r="5" fill="#12294a"/>
+  <circle cx="-70" cy="40" r="5" fill="#12294a"/>
+  <!-- body -->
+  <rect x="-26" y="-16" width="52" height="32" rx="8" fill="#eef3fa"/>
+  <rect x="-10" y="-30" width="20" height="16" rx="4" fill="#bcd6ee"/>
+  <!-- GNSS antenna -->
+  <circle cx="0" cy="-32" r="4" fill="#2e74b5"/>
+</g>
+
+<!-- uplink from drone to genuine sats -->
+<line x1="560" y1="440" x2="150" y2="200" stroke="#6fa8d6" stroke-width="1.2" stroke-dasharray="1,5" opacity="0.6"/>
+<line x1="560" y1="440" x2="700" y2="130" stroke="#6fa8d6" stroke-width="1.2" stroke-dasharray="1,5" opacity="0.6"/>
+<!-- spoofed link reaching drone -->
+<line x1="730" y1="412" x2="586" y2="462" stroke="#e05a4b" stroke-width="1.8" stroke-dasharray="2,5"/>
+
+<!-- ground silhouette -->
+<path d="M0,760 L120,730 L260,750 L400,715 L560,745 L700,710 L860,740 L1000,715 L1200,745 L1200,800 L0,800 Z" fill="#0a1830"/>
+</svg>

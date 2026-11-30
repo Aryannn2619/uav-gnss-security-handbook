@@ -1,0 +1,20 @@
+# Numerical arrays and maths used by detectors and the dataset generator
+numpy>=1.26
+# Tabular telemetry handling (CSV loading, validation, time-series operations)
+pandas>=2.1
+# Reads config.yaml (detector thresholds, aircraft profiles)
+PyYAML>=6.0
+# Interactive dashboard (Phase 7)
+streamlit>=1.35
+# Trajectory map; OpenStreetMap tiles need internet, otherwise plain vector layers are used (Phase 7)
+folium>=0.16
+# Embeds Folium maps inside Streamlit (Phase 7)
+streamlit-folium>=0.20
+# Interactive telemetry graphs (Phase 7)
+plotly>=5.20
+# Read-only NMEA serial logging from the NEO-M8N (Phase 9)
+pyserial>=3.5
+# Unit tests (Phase 8)
+pytest>=8.0
+# Optional: test coverage report (pytest --cov=src --cov=dashboard)
+pytest-cov>=5.0

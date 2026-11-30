@@ -1,0 +1,5 @@
+source_line,column,severity,message,value
+82,latitude,error,"latitude outside valid range [-90.0, 90.0]",95.200000
+83,longitude,error,"longitude outside valid range [-180.0, 180.0]",-200.500000
+84,latitude,error,latitude is missing,
+85,longitude,error,longitude is not numeric,abc

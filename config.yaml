@@ -1,0 +1,124 @@
+# =============================================================================
+# GNSS Integrity Monitor - configuration
+# =============================================================================
+# IMPORTANT: every threshold below is a STARTING POINT, not a validated value.
+# They must be calibrated against real logs from your actual aircraft, receiver
+# model, antenna placement and flight envelope. Too tight -> false alarms;
+# too loose -> missed anomalies. Detectors read these values; none are hardcoded.
+# =============================================================================
+
+dataset:
+  synthetic_notice: "Datasets in /datasets are SYNTHETIC and are not real GNSS recordings."
+  required_columns: [timestamp, latitude, longitude, altitude, groundspeed,
+                     course, satellites, hdop, vdop, fix_type]
+
+sampling:
+  expected_rate_hz: 1.0            # nominal GPS update rate of the dataset
+  interval_tolerance_fraction: 0.5 # +/-50% of expected interval is treated as normal jitter
+  max_data_gap_s: 5.0              # gap longer than this is a "long data gap"
+  stale_after_s: 3.0               # identical fix content for longer than this => stale
+
+earth:
+  radius_m: 6371000.0              # mean Earth radius used by Haversine
+
+validation:
+  latitude_range: [-90.0, 90.0]
+  longitude_range: [-180.0, 180.0]
+
+position:
+  noise_allowance_m: 5.0           # horizontal noise tolerated before a displacement counts
+  jump_threshold_m: 150.0          # a step must exceed this AND exceed what the reported speed allows
+  max_implied_speed_mps: 60.0      # noise-adjusted position-derived speed above this is flagged
+  min_elapsed_for_speed_s: 0.2     # implied speed is not evaluated for shorter intervals (timestamp uncertainty)
+  reported_speed_margin_fraction: 0.3  # allowed displacement = noise + dt * reported_speed * (1 + margin)
+
+speed:
+  max_groundspeed_mps: 45.0        # overridden by the active aircraft profile
+  max_speed_step_mps: 8.0          # sudden speed change between consecutive samples
+  reported_vs_implied_tolerance_mps: 8.0  # GPS speed is Doppler-based, position speed is differenced
+
+acceleration:
+  max_accel_mps2: 8.0              # GPS-derived longitudinal acceleration, NOT an accelerometer measurement
+  max_decel_mps2: 10.0
+  speed_uncertainty_mps: 0.5       # speed change smaller than this is treated as measurement noise
+  min_elapsed_s: 0.2               # acceleration is not evaluated for shorter intervals
+
+hdop:
+  warning: 2.0                     # HDOP reflects satellite geometry only, not true position error
+  critical: 5.0
+  max_step: 1.5                    # sudden increase between samples
+  fluctuation_window: 10
+  fluctuation_std: 1.0
+
+satellites:
+  minimum_count: 6
+  warning_count: 8
+  max_sudden_drop: 4               # drop between consecutive samples
+  constant_count_window_s: 300.0   # identical count for this long is reported as informational only
+
+fix:
+  valid_fix_types: ["2D", "3D"]
+  flap_transitions: 3              # this many fix-type changes ...
+  flap_window_s: 10.0              # ... within this many seconds = unstable fix
+
+altitude:
+  max_jump_m: 30.0                 # between consecutive samples
+  max_vertical_speed_mps: 20.0
+  noise_allowance_m: 3.0           # GNSS vertical noise is larger than horizontal noise
+  baro_window_records: 10          # GNSS-vs-baro comparison compares CHANGES over this many records
+  baro_comparison_enabled: false   # GNSS and baro use different reference levels; compare changes, not absolutes
+  baro_max_delta_change_m: 40.0
+
+# Risk engine (Phase 6). All numbers are uncalibrated starting values.
+risk:
+  severity_weights: {low: 1, medium: 3, high: 6}    # base score of one anomaly
+  # Optional per-type weight override. Weight 0 = informational: listed in reports but does not
+  # affect the status. A long run of identical satellite counts is common and not a fault by itself.
+  anomaly_type_weights: {constant_satellite_count: 0.0}
+  # Detectors in the same family are treated as the SAME evidence (strongly correlated),
+  # so within one event only the strongest member of a family counts.
+  families:
+    kinematic: [position, speed, acceleration]
+    vertical: [altitude]
+    timing: [timestamp]
+    signal_quality: [hdop, satellites, fix]
+    data_validity: [validation]
+  family_weights: {kinematic: 1.0, vertical: 0.8, timing: 0.6, signal_quality: 0.6, data_validity: 0.6}
+  corroboration_factor: 0.5        # extra families inside one event add this fraction of their score
+  correlation_window_s: 5.0        # anomalies closer than this are grouped into one event
+  status_thresholds: {warning: 1.5, degraded: 5.0, critical: 12.0}   # on the total score
+  invalid_record_fraction: {medium: 0.01, high: 0.10}  # share of invalid records -> validation severity
+
+# Optional live receiver logging (Phase 9, src/gps_receiver.py). READ-ONLY: the software never
+# writes to the receiver and never changes its configuration.
+receiver:
+  port: null                       # e.g. /dev/cu.usbmodem14101 (macOS); find it with: python -m src.gps_receiver --list-ports
+  baud_rate: 9600                  # NEO-M8N UART default; ignored when connected by native USB
+  timeout_s: 1.0                   # serial read timeout
+  reconnect: true                  # reopen the port after a disconnect
+  reconnect_delay_s: 2.0
+  max_reconnect_attempts: 30       # 0 = keep trying forever
+  require_checksum: true           # reject sentences without a valid *hh checksum
+  max_line_length: 120             # NMEA 0183 allows 82 characters
+  epoch_flush_s: 2.0               # write a partial epoch if no newer time arrives within this time
+  no_data_warning_s: 5.0           # warn when no valid sentence arrives for this long
+  coverage_check_s: 10.0           # after this long, report which sentence types were never seen
+  output_dir: data/raw
+
+# Aircraft-specific limits override the global values above
+aircraft:
+  active_profile: flying_wing_default
+  profiles:
+    flying_wing_default:
+      description: "Small fixed-wing flying wing (INAV). Placeholder limits - calibrate."
+      speed:
+        max_groundspeed_mps: 40.0
+      acceleration:
+        max_accel_mps2: 6.0
+        max_decel_mps2: 8.0
+      altitude:
+        max_vertical_speed_mps: 12.0
+    quad_reference:
+      description: "Example multirotor profile for comparison."
+      speed:
+        max_groundspeed_mps: 25.0
